@@ -6,13 +6,15 @@ Code-Corp · Final Year Project Team · IT Project Management (I5, 2026-2027 Sem
 
 ## Team
 
-| Member | Role |
-|---|---|
-| KEO CHANPONLORK | Project manager |
-| ANG PANHA | Developer |
-| CHHEANG HOKLENG | Developer |
-| KUOCH CHYHANG | Developer |
-| NGET DARAPICH | Developer |
+| Member | Role | Responsibilities in this project |
+|---|---|---|
+| KEO CHANPONLORK | Project manager, Frontend developer | Plan and weekly progress; Flutter screens and UI components (menus, level screens, Khmer/English text) |
+| ANG PANHA | Software developer | Architecture and core game logic: levels, shapes, area and volume checks, saved progress |
+| CHHEANG HOKLENG | DevOps engineer | CI/CD for the `.apk` and `.ipa` builds, the VPS and Nginx download site, monitoring |
+| KUOCH CHYHANG | Backend developer | Backend API on the VPS if the game needs one (login, progress sync, leaderboard); security; test plan |
+| NGET DARAPICH | Full-stack developer | Features across the app and backend, level design, sprint planning; owner of the GitHub repository |
+
+Roles follow what the team says about itself on [gicitc.com](https://gicitc.com/teams/33-code-corp).
 
 ## Technology
 
