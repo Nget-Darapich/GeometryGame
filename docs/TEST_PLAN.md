@@ -1,21 +1,21 @@
 # Geometry Game Test Plan
 
-Code-Corp · IT Project Management (I5, 2026–2027 Semester 1) · Version 0.1, 8 Dec 2026 · Test lead: KUOCH CHYHANG
+Code-Corp · IT Project Management (I5, 2026–2027 Semester 1) · Version 0.2, 8 Dec 2026 · Test lead: KUOCH CHYHANG
 
 ## About this plan
 
-This plan sets out how Code-Corp will test the Geometry Game from Sprint 1 (10 Dec 2026) to the release on 8 Feb 2027. It says what we test, how, on which phones, who does it, and when a feature counts as done.
+This plan sets out how Code-Corp will test the Geometry Game from increment 1 (10 Dec 2026) to the release on 22 Jan 2027. It says what we test, how, on which phones, who does it, and when a feature counts as done.
 
 | Item | Detail |
 | --- | --- |
 | Project | Geometry Game: a Flutter mobile game where pupils enter dimensions or radiuses so a box fits a birthday present |
 | Team | Code-Corp: KEO CHANPONLORK (project manager), ANG PANHA, CHHEANG HOKLENG, KUOCH CHYHANG, NGET DARAPICH |
 | Test lead | KUOCH CHYHANG |
-| Version | 0.1, draft for the design review on 9 Dec 2026 |
-| Based on | The project plan (PLAN.md in the repository and gicitc.com) and the requirements and user stories in the repository |
+| Version | 0.2, draft for the design review on 9 Dec 2026 |
+| Based on | The project plan in the repository (PLAN.md and docs/GeometryGame-plan.xml) and the requirements and user stories in the repository |
 | Code | [github.com/Nget-Darapich/GeometryGame](https://github.com/Nget-Darapich/GeometryGame) |
 
-The area test cases use the examples from the requirements. The volume test cases use example sizes, which will be replaced with the real values once the level design (15 presents with sizes and checked answers) is finished.
+The area test cases use the examples from the requirements. The box test cases use the two boxes from the requirements. Each level's real answer is checked automatically once the level design (15 presents with sizes and checked answers) is finished.
 
 ## Scope
 
@@ -23,14 +23,14 @@ We test everything a pupil sees and every rule that decides whether an answer is
 
 **In scope**
 
-- All 15 levels: rectangle bottoms (1–4), circle bottoms (5–8), box volume (9–12), cylinder volume (13–15)
-- Level engine: loading the level files (JSON) and checking the area and the volume
+- All 15 levels: rectangular paper (1–4), round paper (5–8), box surface (9–12), cylinder surface (13–15). Every level shows the present in 3D; levels 1–8 measure flat (2D) paper
+- Level engine: loading the level files (JSON) and checking the area and the surface
 - Level screen: the present, the inputs and the "too small" and "too big" messages
-- 3D box and cylinder view, the box growing with the height, the present dropping in
+- Wrapping animation, the box view and the box unfolding into its net
 - Level map, stars and saved progress
 - Khmer and English text and the language switch
-- Hints, tutorial and sounds
-- The Android app (APK), the iPhone app (IPA) and the download website on the VPS
+- Hints and tutorial; sounds only if they are built (US-17, could have)
+- The Android app (APK 1.0) and the download website on the VPS; the iPhone app (IPA) only if the team builds one (decision D9)
 
 **Out of scope**
 
@@ -44,12 +44,12 @@ We use six kinds of testing, from small automatic checks of the maths up to pupi
 
 | Type | What it checks | How | When |
 | --- | --- | --- | --- |
-| Unit tests | One function alone: the area and volume maths, the fit check, reading inputs, loading each level file | Automatic, `flutter test` | Sprints 1–3, on every push |
-| Widget tests | One screen: the level screen shows the right message for an answer | Automatic, `flutter test` | Sprints 1–3 |
-| Integration tests | Parts working together: play level 1, level 2 opens, progress is saved | Automatic, `integration_test` on an emulator | Sprints 2–3 |
-| Manual tests | The test cases in this plan, played by hand on the emulator, and on the real phones where needed | Checklist | Before each sprint review and the midterm demo |
-| Play test | Whether pupils understand and enjoy the game | 5 pupils, observed | 19–25 Jan 2027 |
-| Acceptance tests | The release build meets the exit criteria | Full checklist on the release build | 26 Jan – 8 Feb 2027 |
+| Unit tests | One function alone: the area and surface maths, the fit check, reading inputs, loading each level file | Automatic, `flutter test` | Increments 1–3, on every push |
+| Widget tests | One screen: the level screen shows the right message for an answer | Automatic, `flutter test` | Increments 1–3 |
+| Integration tests | Parts working together: play level 1, level 2 opens, progress is saved | Automatic, `integration_test` on an emulator | Increments 2–3, first written 28–31 Dec |
+| Manual tests | The test cases in this plan, played by hand on the emulator, and on the real phones where needed | Checklist | Before each APK delivery: 23 Dec, 8 Jan (midterm demo) and 18 Jan |
+| Play test | Whether pupils understand and enjoy the game | 5 pupils, observed | 11–13 Jan 2027 on APK 0.2; a first round on APK 0.1 on 24–25 Dec 2026 |
+| Acceptance tests | The release build meets the exit criteria | Full checklist on the release build | 19–21 Jan 2027 |
 
 Two automatic checks protect every level:
 
@@ -63,13 +63,13 @@ Most testing runs on the Android emulator. Two real phones cover what the emulat
 | Device | Used for |
 | --- | --- |
 | Android emulator, small and large screens | Integration tests and most manual tests |
-| Mid-range Android phone | G-01, G-07, L-02, R-01, R-03 and the play test |
+| Mid-range Android phone | G-01, G-07, G-09, L-02, R-01, R-03 and the play test |
 | iPhone | R-02 (the iPhone install method) and L-02 |
 
 - **Why real phones:** the requirements ask that a level opens in under 2 seconds on a mid-range Android phone, and the deployment plan asks to test the iPhone install on a real iPhone.
 - **Flutter:** every member uses the same Flutter version, written in the README.
-- **Test data:** the 15 level files in the repository. Until they are final, the test cases use example sizes.
-- **Language:** manual runs alternate, Khmer at one sprint review and English at the next. The release check uses both.
+- **Test data:** the 15 level files in the repository. Until they are final, the test cases use the examples from the requirements.
+- **Language:** manual runs alternate, Khmer at one APK delivery and English at the next. The release check uses both.
 
 ## Test cases: area levels (1–8)
 
@@ -93,24 +93,26 @@ The circle area uses 3.14, as the requirements and the project plan say: radius 
 | A-10 | Diameter typed instead of radius | r = 5 | "Too big" (78.5 cm²) |
 | A-11 | Rounding difference | Areas 0.01 cm² off, then 0.02 cm² off | 0.01 cm² off is right; 0.02 cm² off is "too small" or "too big" |
 
-## Test cases: volume levels (9–15)
+## Test cases: box levels (9–15)
 
-A volume answer is correct only when the volume is right and the present fits on each side. The examples use a box-shaped present of 10 × 6 × 4 cm (240 cm³) and a tube-shaped present of radius 3 cm and height 10 cm (282.6 cm³).
+Levels 9–15 follow the requirements (US-08, US-09). The level shows a box with its sizes but not its surface; the pupil finds the surface, then the size of the paper. Both answers are checked like levels 1–8, within 0.01 cm².
 
-**Open question:** the requirements (section 5) make levels 9–15 about the surface of a box or cylinder, but the project plan calls them volume levels. These cases follow the project plan; if the team keeps the surface, they are rewritten (decision D10).
+The examples are the two boxes in the requirements: a rectangular box of 5 × 3 × 4 cm (94 cm²) and a round box of radius 2.5 cm and height 6 cm (133.45 cm²). Levels 13–15 are built only if time allows (project plan). The older plan on gicitc.com still calls these "volume" levels (decision D10).
 
 | ID | What we check | Input | Expected result |
 | --- | --- | --- | --- |
-| V-01 | Correct box | 10 × 6 × 4 | Correct (240 cm³), the present drops into the 3D box |
-| V-02 | Box too low | 10 × 6 × 3 | "Too small" (180 cm³) |
-| V-03 | Box too high | 10 × 6 × 5 | "Too big" (300 cm³) |
-| V-04 | Right volume, present does not fit | 20 × 6 × 2 | Not correct: 2 cm is lower than the present; message follows decision D4 |
-| V-05 | 3D box grows with the height | Type height 1, 2, 3, 4 | The box gets taller at each step and matches the number |
-| V-06 | Correct cylinder | r = 3, h = 10 | Correct (282.6 cm³), the present drops in |
-| V-07 | Cylinder too short | r = 3, h = 8 | "Too small" (226.08 cm³) |
-| V-08 | Cylinder too tall | r = 3, h = 12 | "Too big" (339.12 cm³) |
-| V-09 | Right volume, radius too small | r = 2, h = 22.5 | Not correct: the present is wider than the cylinder; message follows decision D4 |
-| V-10 | 3D cylinder grows with the height | Type height 2, 5, 10 | The cylinder gets taller at each step |
+| S-01 | Right surface, rectangular box 5 × 3 × 4 cm | Surface 94 | Right; the paper step opens |
+| S-02 | Only one face | 15 (5 × 3) | "Too small" |
+| S-03 | The × 2 forgotten | 47 | "Too small" |
+| S-04 | Volume typed instead of surface | 60 (5 × 3 × 4) | "Too small" |
+| S-05 | Right paper for the box | Paper 10 × 9.4 (94 cm²) | Right: the present is wrapped and put in its box |
+| S-06 | Paper too small for the box | Paper 10 × 9 (90 cm²) | "Too small" |
+| S-07 | Right surface, round box r = 2.5 cm, h = 6 cm | Surface 133.45 | Right; the paper step opens |
+| S-08 | Only the side of the round box | 94.2 | "Too small" |
+| S-09 | Only the two circles | 39.25 | "Too small" |
+| S-10 | Surface rounded to one decimal | 133.4 | "Too small": 0.05 cm² off is more than the 0.01 cm² allowed (decision D1) |
+| S-11 | Box sizes shown, surface hidden | Open level 9 | Length, width and height are shown; the surface is not (US-08) |
+| S-12 | Box unfolds into its net | A right answer on level 9 | The box unfolds into its flat paper (US-10, should have) |
 
 ## Test cases: input checks (every level)
 
@@ -124,37 +126,40 @@ A wrong input must never crash the game or count as an answer. Run these on one 
 | I-04 | Letters, such as abc | Number keyboard only, or a clear message |
 | I-05 | Comma decimal, 5,5 | Read as 5.5 (requirements, US-02) |
 | I-06 | Khmer digit ៥ | Read as 5 (requirements, US-14) |
-| I-07 | Very large number, 99999999 | "Too big"; no crash, the 3D view does not freeze |
+| I-07 | Very large number, 99999999 | "Too big"; no crash, the box view does not freeze |
 | I-08 | Many decimals, 5.123456 | Accepted and kept as typed |
 | I-09 | Spaces around the number | Read as the number |
 | I-10 | Check pressed many times quickly | One result only; stars counted once |
 
 ## Test cases: progress, language and game features
 
-These cases cover everything around the levels: the map, saving, the two languages, the 3D view, hints and sounds.
+These cases cover everything around the levels: the map, saving, the two languages, the 3D presents, the wrapping animation, the box view, hints and sounds.
 
 | ID | Feature | What we do | Expected result |
 | --- | --- | --- | --- |
 | P-01 | Level map | First launch after install | Only level 1 is open; levels 2–15 are locked |
 | P-02 | Level map | Tap a locked level | It does not open |
 | P-03 | Level map | Pass level 1 | Level 2 opens on the map |
-| P-04 | Stars | Pass levels with different numbers of tries | Stars follow the star rule (decision D5) |
+| P-04 | Stars | Pass levels with different numbers of tries | 1 to 3 stars, more for fewer tries (US-12, decision D5) |
 | P-05 | Stars | Replay a passed level and do worse | The best stars are kept |
-| P-06 | Saved progress | Pass level 3, close the app fully, reopen | Level 4 is open and the stars are kept |
+| P-06 | Saved progress | Pass level 3, close the app, restart the phone, reopen | Level 4 is open and the stars are kept (US-13) |
 | P-07 | Saved progress | Install a newer APK over the old one | Progress and stars are kept |
 | P-08 | Saved progress | Leave mid-level (home button or a phone call), then come back | Same level, inputs still there |
 | L-01 | Language | Switch to Khmer | Every screen is in Khmer, with no English left and no missing text |
 | L-02 | Language | Read Khmer text on the mid-range Android phone and the iPhone | Letters and subscripts show correctly, nothing cut off or overlapping |
-| L-03 | Language | Switch language, close and reopen the app | The chosen language is kept |
+| L-03 | Language | Switch language in the middle of a level, then close and reopen the app | The text changes at once without restarting, and the choice is kept (US-15) |
 | L-04 | Language | Check messages, hints and tutorial | "Too small", "too big", hints and tutorial appear in both languages |
-| L-05 | Language | Check units | cm, cm² and cm³ show correctly in both languages |
-| G-01 | 3D view | Open a volume level on the mid-range Android phone | The box draws and grows smoothly, with no freezing |
-| G-02 | 3D view | Give a correct answer | The present drops into the box or cylinder |
-| G-03 | Tutorial | First launch | The tutorial appears once and can be skipped |
+| L-05 | Language | Check units | cm and cm² show correctly in both languages |
+| L-06 | Language | Turn on Khmer numerals | Numbers and formulas show in Khmer numerals, such as ៥ × ៣ = ១៥ (US-14) |
+| G-01 | Box view | Open a box level on the mid-range Android phone | The box and its net draw smoothly, with no freezing (US-10) |
+| G-02 | Wrapping animation | Give a right answer | The present is wrapped and put in its box (US-05) |
+| G-03 | Tutorial | Open level 1 for the first time | A short tutorial appears and can be skipped (US-16) |
 | G-04 | Hints | Give two wrong answers on each level type | A hint appears and matches the level (US-07) |
-| G-05 | Sounds | Turn sound off, close and reopen | Sound stays off |
+| G-05 | Sounds | Turn sound off, close and reopen | Sound stays off (US-17, only if sounds are built) |
 | G-06 | Screen | Rotate the phone during a level | Layout stays usable, or stays upright; answers are kept |
 | G-07 | Speed | Open levels 1, 5, 9 and 13 on the mid-range Android phone | Each level opens in under 2 seconds (requirements, section 6) |
+| G-08 | Ease of use | Check every button and input on the smallest emulator screen | Buttons are at least 48 × 48 dp; inputs open a number keypad (requirements, section 6) |
+| G-09 | 3D present | Open levels 1, 5, 9 and 13 on the mid-range Android phone | The 3D present appears whole and moves smoothly, with no freezing (decision D11) |
 
 ## Test cases: install and release
 
@@ -163,33 +168,37 @@ The release counts only when a pupil can download, install and play the game wit
 | ID | What we check | Expected result |
 | --- | --- | --- |
 | R-01 | The APK from the automatic GitHub build, on the mid-range Android phone | Installs and opens on the level map |
-| R-02 | The IPA on the test iPhone | Installs and opens (see the iPhone risk below) |
-| R-03 | The download page on the VPS, opened in a phone browser | The page loads; the APK and IPA links both download |
+| R-02 | The IPA on the test iPhone | Installs and opens, if the team builds an IPA (decision D9) |
+| R-03 | The download page on the VPS, opened in a phone browser | The page loads; the APK link downloads, and the IPA link if there is one |
 | R-04 | The downloaded file is the latest version | The version number in the app matches the release |
 | R-05 | Play in airplane mode | All 15 levels can be played without internet (requirements, section 6) |
 | R-06 | Uninstall, then reinstall | The app starts fresh at level 1 |
+| R-07 | The size of the APK file | Under 50 MB (requirements, section 6) |
+| R-08 | First launch after install | No account or personal data is asked for (requirements, section 6) |
 
 ## Play test with 5 pupils
 
-The play test, from 19 to 25 Jan 2027, checks whether real pupils understand the game without help. It passes when at least 4 of the 5 pupils finish level 1 without help and no one meets a crash.
+The play test, from 11 to 13 Jan 2027, uses APK 0.2 (levels 1–8) and checks whether real pupils understand the game without help. It passes when at least 4 of the 5 pupils finish level 1 without help and no one meets a crash.
+
+A first, shorter round runs on APK 0.1 on 24–25 Dec: a few pupils play levels 1–4 and the team notes where they get stuck. What they find goes into increment 2.
 
 **Before the test**
 
 - Agree the pupils' grade with the team (decision D8) and ask a teacher to help find 5 pupils.
 - Get permission from each pupil's parent or teacher. Write no names: call them Pupil A to E.
 - Take no photos or videos of faces without permission.
-- Install the latest build on the mid-range Android phone, reset the progress, and prepare a test save that opens levels 5, 9 and 13. The volume levels are built until 25 Jan, so check on 19 Jan whether 9 and 13 are ready.
+- Install the latest build on the mid-range Android phone, reset the progress, and prepare a test save that opens levels 4, 5 and 8.
 
 **During the test (about 20 minutes per pupil)**
 
 1. Hand over the phone with no explanation and let the pupil start with the tutorial.
-2. Ask them to play level 1, then level 5, then levels 9 and 13 if they are ready.
+2. Ask them to play level 1, then levels 4, 5 and 8.
 3. Help only when the pupil has been stuck for 2 minutes, and note each time you help.
 4. At the end, ask two questions on a 1–5 smiley scale: Was it fun? Was it easy to understand?
 
 **What we record**
 
-| Pupil | Language | Level 1 done without help? | Tries on levels 1, 5, 9, 13 | Times helped | Where stuck | Fun (1–5) | Easy (1–5) |
+| Pupil | Language | Level 1 done without help? | Tries on levels 1, 4, 5, 8 | Times helped | Where stuck | Fun (1–5) | Easy (1–5) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | A | | | | | | | |
 | B | | | | | | | |
@@ -197,59 +206,60 @@ The play test, from 19 to 25 Jan 2027, checks whether real pupils understand the
 | D | | | | | | | |
 | E | | | | | | | |
 
-Every problem seen by two or more pupils becomes a GitHub issue before the Sprint 3 review on 25 Jan.
+Every problem seen by two or more pupils becomes a GitHub issue before APK 0.3 is built on 18 Jan.
 
 ## Entry and exit criteria
 
-Testing of a feature starts once it is merged and the APK builds. A sprint, and the release, is done only when every exit item below is ticked.
+Testing of a feature starts once it is merged and the APK builds. An increment, and the release, is done only when every exit item below is ticked.
 
 **Entry: before testing a feature**
 
 - The feature is merged into the main branch and the automatic APK build passes.
 - The level files for that feature's levels are in the repository.
 
-**Exit: each sprint review (23 Dec, 11 Jan, 25 Jan)**
+**Exit: each APK delivery (APK 0.1 on 23 Dec, APK 0.2 on 8 Jan, APK 0.3 on 18 Jan)**
 
 - [ ] All unit and widget tests pass on GitHub
-- [ ] Every manual test case for the sprint's features passes on the emulator, and on the real phones where needed
-- [ ] No critical or high bugs are open for the sprint's features
+- [ ] Every manual test case for the increment's features passes on the emulator, and on the real phones where needed
+- [ ] No critical or high bugs are open for the increment's features
 
-**Exit: release (8 Feb 2027)**
+**Exit: release (22 Jan 2027)**
 
 - [ ] Every test case in this plan passes on the release build
 - [ ] No critical or high bugs are open, and open medium bugs are listed in the release notes
 - [ ] The play test is done, and every problem seen by two or more pupils is fixed
-- [ ] The APK and IPA install from the download website
+- [ ] APK 1.0 installs from the download website, and the IPA if there is one
 - [ ] All text is present in Khmer and English
 
 ## Schedule and responsibilities
 
-Testing runs in every sprint: automatic tests while features are built, a manual run at each review, the play test in Sprint 3 and acceptance tests before the release on 8 Feb 2027.
+Testing runs in every increment: automatic tests while features are built, a manual run at each APK delivery, pupils trying APK 0.1 and APK 0.2, and acceptance tests before the release on 22 Jan 2027.
 
 | Dates | Testing activity | Who |
 | --- | --- | --- |
 | 3–7 Dec 2026 | Write the test plan | KUOCH CHYHANG |
 | 9 Dec | Design review: decisions D1–D10 | Whole team |
-| 11–23 Dec | Unit tests: area check | KUOCH CHYHANG |
-| 23 Dec | Sprint 1 review | Whole team |
-| 24 Dec – 11 Jan 2027 | Unit and integration tests | KUOCH CHYHANG |
-| 11 Jan | Midterm demo | Whole team |
-| 12–25 Jan | Tests for volume levels | KUOCH CHYHANG |
-| 19–25 Jan | Play test with 5 pupils | KUOCH CHYHANG |
-| 25 Jan | Sprint 3 review | Whole team |
-| 26 Jan – 8 Feb | Acceptance tests, bug fixes | ANG PANHA |
-| 26 Jan – 1 Feb | Download site, install tests | CHHEANG HOKLENG |
-| 8 Feb | Release | Whole team |
+| 11–16 Dec | Unit tests for the paper check | KUOCH CHYHANG |
+| 23 Dec | APK 0.1 delivered: manual run, levels 1–4 | Whole team |
+| 24–25 Dec | Pupils try APK 0.1 | KUOCH CHYHANG |
+| 28–31 Dec | Integration tests | KUOCH CHYHANG |
+| 8 Jan 2027 | Midterm demo, APK 0.2 delivered: manual run, levels 1–8 | Whole team |
+| 11–13 Jan | Play test with 5 pupils on APK 0.2 | KUOCH CHYHANG |
+| 14–15 Jan | Unit tests for the surface check (proposed, not yet in the project plan) | KUOCH CHYHANG |
+| 18 Jan | APK 0.3 delivered: manual run, levels 9–15 | Whole team |
+| 19–21 Jan | Acceptance tests and bug fixes | ANG PANHA, KUOCH CHYHANG |
+| 19–21 Jan | Download site and install tests | CHHEANG HOKLENG |
+| 22 Jan | Release | Whole team |
 
-Each sprint review and the midterm demo include a full manual run of that sprint's test cases on the emulator and the mid-range Android phone. Three holidays (29 Dec, 1 Jan, 7 Jan) fall in Sprint 2.
+Each APK delivery includes a full manual run of that increment's test cases on the emulator and the mid-range Android phone. Three holidays (29 Dec, 1 Jan, 7 Jan) fall in increment 2. The surface check tests (14–15 Jan) are a proposal, not yet in the project plan.
 
 | Person | Testing role |
 | --- | --- |
-| KUOCH CHYHANG | Test lead: writes and updates this plan, writes the unit, widget and integration tests, runs the manual checklist before each review, runs the play test, checks bug fixes |
-| ANG PANHA | Runs the acceptance tests and leads bug fixes (26 Jan – 8 Feb); fixes bugs in the level engine, volume check and level map |
-| KEO CHANPONLORK | Project manager: approves this plan at the design review; fixes bugs in the level screen, 3D view and height input |
+| KUOCH CHYHANG | Test lead: writes and updates this plan, writes the unit, widget and integration tests, runs the manual checklist before each APK delivery, collects pupils' feedback on APK 0.1, runs the play test, runs the acceptance tests with ANG PANHA, checks bug fixes |
+| ANG PANHA | Runs the acceptance tests with KUOCH CHYHANG and leads bug fixes (19–21 Jan); fixes bugs in the level engine, surface check and level map |
+| KEO CHANPONLORK | Project manager: approves this plan at the design review; fixes bugs in the level screen, wrapping animation and box view |
 | NGET DARAPICH | Delivers the 15 level files with checked answers; fixes level data bugs |
-| CHHEANG HOKLENG | Adds `flutter test` to the GitHub build; tests the download website and installs; fixes language, hint and sound bugs |
+| CHHEANG HOKLENG | Adds `flutter test` to the GitHub build; tests the download website and installs; fixes language, hint and tutorial bugs |
 ## Reporting bugs
 
 Every bug goes into GitHub Issues on the project repository, with the label `bug` and one severity label. It is assigned to the owner of that feature in the project plan, and the tester who found it checks the fix before closing it.
@@ -264,8 +274,8 @@ Each issue includes:
 
 | Severity | Meaning | Example | Fix by |
 | --- | --- | --- | --- |
-| Critical | Crash, lost progress, or a level that cannot be passed | The app closes when Check is pressed | The next sprint review |
-| High | A wrong answer accepted, or a right answer rejected | r = 5 says "too big" | The next sprint review |
+| Critical | Crash, lost progress, or a level that cannot be passed | The app closes when Check is pressed | The next APK delivery |
+| High | A wrong answer accepted, or a right answer rejected | r = 5 says "too big" | The next APK delivery |
 | Medium | Wrong text, a missing translation, or a layout problem | Khmer text cut off on a small screen | The release |
 | Low | Looks slightly off, no effect on play | A star icon not centred | When there is time |
 
@@ -275,29 +285,30 @@ The biggest testing risk is that the fit rules and level sizes are not final yet
 
 | Risk | Effect on testing | What we do |
 | --- | --- | --- |
-| Level sizes and fit rules not final | Test cases use example values | Settle decisions D4, D5 and D10 on 9 Dec; update the cases when the level files are done |
+| Level sizes and fit rules not final | Test cases use example values | Settle decisions D4 and D5 on 9 Dec; update the cases when the level files are done |
 | A level file has a wrong answer (maths error) | Pupils cannot pass, or pass with a wrong answer | A second member checks each answer by hand; the automatic check runs every level's answer |
-| An IPA downloaded from a website usually cannot be installed on an ordinary iPhone without Apple signing (a developer account, TestFlight or registered devices) | R-02 may fail, and iPhone pupils may not get the game | Choose the install method before Sprint 3 (decision D9) and test it on the test iPhone; test Android first |
-| The 3D view is replaced by pre-drawn 3D images with a simple animation, the project plan's fallback | G-01, G-02, V-05 and V-10 no longer match the game | Rewrite those cases to check the images and the animation |
-| 3D view slow on cheap phones | The game feels broken | Run G-01 on the mid-range Android phone as soon as the 3D view works |
-| Volume levels are late and fewer of them ship | Some volume cases have no level | Run V-01 to V-10 on the volume levels that ship |
+| An IPA downloaded from a website usually cannot be installed on an ordinary iPhone without Apple signing (a developer account, TestFlight or registered devices) | R-02 may fail, and iPhone pupils may not get the game | Decide before increment 3 whether there is an iPhone app (decision D9) and test it on the test iPhone; test Android first |
+| The wrapping animation takes too long and is replaced by pre-drawn images, the project plan's fallback | G-01 and G-02 no longer match the game | Rewrite those cases to check the images and the animation |
+| 3D presents, wrapping animation or box view slow on cheap phones | The game feels broken | Run G-01, G-02 and G-09 on the mid-range Android phone as soon as they work |
+| Box levels are late; levels 13–15 are dropped first (project plan) | Some box cases have no level | Run S-07 to S-10 only if levels 13–15 ship |
 | Only two real phones | Problems on other phone brands are missed | Test most cases on the emulator; borrow a second Android phone for the release check |
-| Khmer text shows badly on some phones | Pupils cannot read the game | Run L-02 on the real phones early in Sprint 2 |
-| Three holidays (29 Dec, 1 Jan, 7 Jan) fall in Sprint 2 | Less time for unit and integration tests | Write tests while each feature is built, not at the end of the sprint |
-| Pupils or permission not ready by 19 Jan | The play test is late | Contact a teacher in early January |
-| The VPS is down on the demo day | R-03 fails during the demo | Check the download page the day before; the APK is also on GitHub and a phone has the game installed |
+| Khmer text shows badly on some phones | Pupils cannot read the game | Run L-02 on the real phones early in increment 2 |
+| Three holidays (29 Dec, 1 Jan, 7 Jan) fall in increment 2 | Less time for unit and integration tests | Write tests while each feature is built, not at the end of the increment |
+| Pupils or permission not ready by 24 Dec | The feedback on APK 0.1 and the play test are late | Contact a teacher before 18 Dec |
+| The VPS is down on the presentation day | R-03 fails during the demo | Check the download page the day before; the APK is also on GitHub and a phone has the game installed |
 
 ## Decisions for the design review (9 Dec)
 
-These questions set the expected results in the test cases. The requirements already answer D1, D2, D3, D6 and D7, so the team only confirms those at the design review and answers the rest.
+These questions set the expected results in the test cases. The requirements already answer D1, D2, D3, D6, D7 and D10, so the team only confirms those at the design review and answers the rest.
 
-- [ ] D1. How close counts as right? Requirements: within 0.01 cm². Still open with the teacher: may the paper be a little bigger for the folds?
+- [ ] D1. How close counts as right? Requirements: within 0.01 cm². Still open with the teacher: may the paper be a little bigger for the folds? A pupil who rounds 133.45 to 133.4 gets "too small" (S-10).
 - [ ] D2. Does only the area count? Requirements: yes, the paper is right when its area equals the surface (A-05).
 - [ ] D3. Is paper turned round right? Yes, because the area is the same (A-04).
-- [ ] D4. Which message appears when the volume is right but the present does not fit (V-04, V-09)?
+- [ ] D4. Box levels: what shape is the paper for a round box (levels 13–15), and is it checked by area only, like levels 1–8?
 - [ ] D5. Stars: the requirements give 1 to 3 stars, more for fewer tries (US-12). How many tries earn 3, 2 and 1 star?
 - [ ] D6. Comma decimals and Khmer numerals? Requirements: both are accepted (I-05, I-06).
 - [ ] D7. Does the game need the internet? Requirements: no, the whole game works offline (R-05).
-- [ ] D8. Which grade are the play-test pupils in, and which teacher or school helps?
-- [ ] D9. How will pupils install the iPhone app?
-- [ ] D10. Levels 9–15: volume of the box (project plan) or surface of the box (requirements)? The volume check and its test cases depend on it.
+- [ ] D8. Which grade are the pupils in, and which teacher or school helps? Pupils are needed from 24 Dec, for the feedback on APK 0.1.
+- [ ] D9. Is there an iPhone app? The project plan only publishes APK 1.0, and the iPhone app is a should-have (US-19).
+- [ ] D10. Levels 9–15 are about the surface of a box (requirements and PLAN.md in the repository), not its volume. The plan on gicitc.com is older (sprints, volume levels, release on 8 Feb) and should be updated to match.
+- [ ] D11. Presents are shown in 3D in every level; levels 1–8 measure flat (2D) paper, and levels 9–15 a 3D box. Neither the requirements nor the plan says this yet: write it in requirements.md, section 5 (G-09).
