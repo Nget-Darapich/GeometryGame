@@ -6,7 +6,7 @@ Keep this file at the root of the repository (or in `docs/`) and update it every
 
 ## Goal
 
-A Flutter game for Android and iOS, in Khmer and English. Each level shows a present (a teddy bear, a globe, …) and its surface; the player finds how big the wrapping paper must be (length and width, or a radius), and the wrapped present goes into its box. Harder levels show a box with its height, and the player first finds its surface. See `docs/requirements.md`.
+A Flutter game for Android and iOS, in Khmer and English. Each level shows a present (a teddy bear, a globe, …) and its surface; the player finds how big the wrapping paper must be (length and width, or a radius), and the wrapped present goes into its box. Harder levels show a box with its height, and the player first finds its surface. See `docs/REQUIREMENTS.md`.
 
 ## Life cycle
 
@@ -53,7 +53,7 @@ Everything (code, release, report and slides) is finished by 2027-01-22. The cod
 ## 2. Design (T5, 2026-12-03 to 2026-12-09)
 
 - [ ] Design the architecture and the level file format (JSON) · 2026-12-03 to 2026-12-09 · ANG PANHA
-- [ ] Draw the screen mock-ups · 2026-12-03 to 2026-12-09 · CHHEANG HOKLENG
+- [x] Draw the screen mock-ups · 2026-12-03 to 2026-12-09 · CHHEANG HOKLENG · exports in `docs/UI_MOCKUPS.md` and `docs/mockups/`
 - [ ] Design the 15 levels with checked answers · 2026-12-03 to 2026-12-09 · NGET DARAPICH
 - [ ] Prototype the wrapping animation in Flutter · 2026-12-03 to 2026-12-09 · KEO CHANPONLORK
 - [ ] Write the test plan · 2026-12-03 to 2026-12-07 · KUOCH CHYHANG
