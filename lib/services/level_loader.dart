@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
 class LevelLoader {
+  // NOTE: load at the engine level
   final AssetBundle _bundle;
 
   LevelLoader({AssetBundle? bundle}) : _bundle = bundle ?? rootBundle;

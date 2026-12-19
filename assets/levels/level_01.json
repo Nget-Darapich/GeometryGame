@@ -1,5 +1,5 @@
 {
-    "$schema": "../level_schema.json",
+    "$schema": "../schemas/level.json",
     "id": 1,
     "present": {
         "id": 1,
@@ -9,5 +9,12 @@
         "en": "Find the right width and length to wrap this notebook.",
         "kh": "រកទទឺងនិងបណ្តោយដើម្បីវិចខ្ចប់សៀវភៅនេះ"
     },
-    "target": 10
+    "metric": "cm²",
+    "target": 15,
+    "wrapper": {
+        "rolls": [ "10cm", "40cm", "70cm" ],
+        "minCut": 1,
+        "maxCut": 100
+    },
+    "status": "uncleared"
 }

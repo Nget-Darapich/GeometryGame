@@ -1,0 +1,49 @@
+{
+    "$schema": "https://json-schema.org/draft-07/schema#",
+    "schemaVersion": 1,
+    "title": "Level",
+    "description": "The level data of the game",
+    "type": "object",
+    "required": [ "id", "present", "prompt", "target", "metric" ],
+    "properties": {
+        "id": { "type": "integer", "minimum": 1 },
+        "present": {    
+            "type": "object",
+            "required": [ "id", "name" ],
+            "properties": {
+                "id": { "type": "integer" },
+                "name": { "$ref": "#/definitions/LocalizedText" }
+            },
+            "additionalProperties": false
+        },
+        "prompt": { "$ref": "#/definitions/LocalizedText" },
+        "metric": { "type": "string", "enum": [ "cm²", "cm^3"] },
+        "target": { "type": "number", "exclusiveMinimum": 0 },
+        "wrapper": {
+            "type": "object",
+            "required": [ "rolls", "maxCut"],
+            "additionalProperties": false,
+            "properties": {
+                "rolls": { "type": "array", "minItems": 1, "items": { "type": "string" }},
+                "minCut": { "type": "number", "exclusiveMinimum": 0 },
+                "maxCut": { "type": "number", "exclusiveMinimum": 0 }
+            }
+        },
+        "giftbox": {
+            "type": "object",
+            "additionalProperties": false
+        },
+        "status": { "type": "string", "enum": [ "cleared", "inProgress", "uncleared" ]}
+    },
+    "definitions": {
+        "LocalizedText": {
+            "type": "object",
+            "required": [ "en", "kh" ],
+            "properties": {
+                "en": { "type": "string" },
+                "kh": { "type": "string" }
+            },
+            "additionalProperties": false
+        }
+    }
+}
