@@ -65,7 +65,7 @@ Everything (code, release, report and slides) is finished by 2027-01-22. The cod
 - [ ] Build the level engine and the paper-area check · 2026-12-11 to 2026-12-21 · ANG PANHA
 - [ ] Build the level screen with the paper inputs and messages · 2026-12-11 to 2026-12-21 · KEO CHANPONLORK
 - [ ] Create levels 1-4 (rectangular paper) · 2026-12-11 to 2026-12-15 · NGET DARAPICH
-- [ ] Set up the automatic APK build on GitHub · 2026-12-11 to 2026-12-16 · CHHEANG HOKLENG
+- [x] Set up the automatic APK build on GitHub · 2026-12-11 to 2026-12-16 · CHHEANG HOKLENG
 - [ ] Write the unit tests for the paper check · 2026-12-11 to 2026-12-16 · KUOCH CHYHANG
 - [ ] Integrate and build APK 0.1 · 2026-12-22 to 2026-12-23 · ANG PANHA, CHHEANG HOKLENG
 - [ ] **Milestone: Increment 1 delivered (APK 0.1)** · 2026-12-23

@@ -1,6 +1,6 @@
 # ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 #    ██╗██████╗  █████╗
-#    ██║██╔══██╗██╔══██╗     docs/IOS_SIGNING_CI.md
+#    ██║██╔══██╗██╔══██╗     docs/devops/IOS_SIGNING_CI.md
 #    ██║██████╔╝███████║
 #    ██║██╔═══╝ ██╔══██║
 #    ██║██║     ██║  ██║
@@ -96,7 +96,7 @@ jobs:
         run: |
           flutter build ios --release --no-codesign
           mkdir -p build/ios/ipa
-          cp docs/IOS_SIGNING_CI.md build/ios/ipa/README-add-secrets-for-ipa.md
+          cp docs/devops/IOS_SIGNING_CI.md build/ios/ipa/README-add-secrets-for-ipa.md
 
       - name: Upload IPA artifact
         if: steps.signing.outputs.ready == 'true'
