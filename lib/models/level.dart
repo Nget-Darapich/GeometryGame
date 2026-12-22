@@ -5,6 +5,7 @@ import 'package:geometry_game/models/wrapper.dart';
 
 class Level {
   final int id;
+  final LevelKind kind;
   final Present present;
   final LocalizedText prompt;
   final Metric metric;
@@ -15,11 +16,12 @@ class Level {
 
   const Level({
     required this.id,
+    required this.kind,
     required this.present,
     required this.prompt,
     required this.metric,
     required this.target,
-    this.status = LevelStatus.cleared,
+    this.status = LevelStatus.uncleared,
     this.wrapper,
     this.giftbox,
   }) : assert(
@@ -33,6 +35,7 @@ class Level {
 
     return Level(
       id: json['id'] as int,
+      kind: LevelKind.fromWire(json['kind'] as String),
       present: Present.fromJson(json['present'] as Map<String, dynamic>),
       prompt: LocalizedText.fromJson(json['prompt'] as Map<String, dynamic>),
       metric: Metric.fromWire(json['metric'] as String),
@@ -42,6 +45,33 @@ class Level {
       giftbox: giftbox != null ? Giftbox.fromJson(giftbox) : null,
     );
   }
+}
+
+/// What kind of problem a level asks (wire names follow the level design).
+enum LevelKind {
+  /// Paper for a flat present whose surface is shown: length × width.
+  rectPaper('rect_paper'),
+
+  /// Paper for a round present whose surface is shown: radius × radius × 3.14.
+  roundPaper('round_paper'),
+
+  /// A box is shown; the player finds its surface, then the paper.
+  boxSurface('box_surface'),
+
+  /// A round box is shown; the player finds its surface, then the paper.
+  cylinderSurface('cylinder_surface');
+
+  final String wire;
+
+  const LevelKind(this.wire);
+
+  static LevelKind fromWire(String raw) => switch (raw) {
+    'rect_paper' => LevelKind.rectPaper,
+    'round_paper' => LevelKind.roundPaper,
+    'box_surface' => LevelKind.boxSurface,
+    'cylinder_surface' => LevelKind.cylinderSurface,
+    _ => throw FormatException('Unknown level kind: $raw'),
+  };
 }
 
 enum Metric {

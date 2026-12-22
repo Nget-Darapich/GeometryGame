@@ -1,20 +1,17 @@
 {
     "$schema": "../schemas/level.json",
     "id": 1,
+    "kind": "rect_paper",
     "present": {
         "id": 1,
-        "name": { "en": "Notebook", "kh": "សៀវភៅ" }
+        "name": { "en": "Notebook", "kh": "សៀវភៅកត់ត្រា" }
     },
     "prompt": {
         "en": "Find the right width and length to wrap this notebook.",
-        "kh": "រកទទឺងនិងបណ្តោយដើម្បីវិចខ្ចប់សៀវភៅនេះ"
+        "kh": "រកទទឹងនិងបណ្តោយដើម្បីវេចខ្ចប់សៀវភៅនេះ"
     },
     "metric": "cm²",
     "target": 15,
-    "wrapper": {
-        "rolls": [ "10cm", "40cm", "70cm" ],
-        "minCut": 1,
-        "maxCut": 100
-    },
+    "wrapper": {},
     "status": "uncleared"
 }

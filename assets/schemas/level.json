@@ -4,9 +4,14 @@
     "title": "Level",
     "description": "The level data of the game",
     "type": "object",
-    "required": [ "id", "present", "prompt", "target", "metric" ],
+    "required": [ "id", "kind", "present", "prompt", "target", "metric" ],
     "properties": {
         "id": { "type": "integer", "minimum": 1 },
+        "kind": {
+            "type": "string",
+            "description": "rect_paper and round_paper show a surface; box_surface and cylinder_surface show a box",
+            "enum": [ "rect_paper", "round_paper", "box_surface", "cylinder_surface" ]
+        },
         "present": {    
             "type": "object",
             "required": [ "id", "name" ],
@@ -17,17 +22,11 @@
             "additionalProperties": false
         },
         "prompt": { "$ref": "#/definitions/LocalizedText" },
-        "metric": { "type": "string", "enum": [ "cm²", "cm^3"] },
+        "metric": { "type": "string", "enum": [ "cm²", "cm³" ] },
         "target": { "type": "number", "exclusiveMinimum": 0 },
         "wrapper": {
             "type": "object",
-            "required": [ "rolls", "maxCut"],
-            "additionalProperties": false,
-            "properties": {
-                "rolls": { "type": "array", "minItems": 1, "items": { "type": "string" }},
-                "minCut": { "type": "number", "exclusiveMinimum": 0 },
-                "maxCut": { "type": "number", "exclusiveMinimum": 0 }
-            }
+            "additionalProperties": false
         },
         "giftbox": {
             "type": "object",
