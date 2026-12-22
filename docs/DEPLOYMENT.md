@@ -18,6 +18,32 @@ flutter build apk --release        # Android: build/app/outputs/flutter-apk/app-
 flutter build ipa --release        # iOS (on a Mac with Xcode): build/ios/ipa/*.ipa
 ```
 
+## Continuous integration (GitHub Actions)
+
+Plan task **Set up the automatic APK build on GitHub** (gicitc **T48**, owner **CHHEANG HOKLENG**).
+
+| Trigger | What runs |
+|---------|-----------|
+| Pull request to `main` | `flutter pub get`, `flutter test` |
+| Push to `main` | Same tests, then `flutter build apk --release` and upload **`app-release.apk`** as a workflow artifact |
+
+Workflow files (separate pipelines):
+
+| File | Purpose |
+|------|---------|
+| [`.github/workflows/flutter-test.yml`](../.github/workflows/flutter-test.yml) | `flutter test` on PR and push |
+| [`.github/workflows/flutter-apk.yml`](../.github/workflows/flutter-apk.yml) | Release APK after test passes on `main` |
+| [`.github/workflows/flutter-ipa.yml`](../.github/workflows/flutter-ipa.yml) | Release IPA / iOS compile after test passes on `main` |
+
+Download builds: GitHub → **Actions** → **Flutter build APK** or **Flutter build IPA** → **Artifacts**.
+
+| Artifact | Meaning |
+|----------|---------|
+| `*-apk` | Release Android APK (T48) |
+| `*-ipa` | Signed `*.ipa` when Apple secrets are set; otherwise iOS compile zip + readme (see [IOS_SIGNING_CI.md](IOS_SIGNING_CI.md)) |
+
+Android release signing: CI still uses the debug keystore in `android/app/build.gradle.kts` until the team adds a keystore via **GitHub secrets**. iOS: see [IOS_SIGNING_CI.md](IOS_SIGNING_CI.md). See **Points to check before the release** below.
+
 ## Points to check before the release
 
 - **iOS needs a Mac with Xcode** to build and sign the `.ipa`.

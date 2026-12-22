@@ -26,8 +26,15 @@ ios/Flutter/flutter_export_environment.sh
 *.mobileprovision
 *.p12
 
-# Secrets
+# Secrets (never commit real values — use .env*.example in git only)
 .env
+.env.*
+!.env*.example
+
+# DevOps (geometry_security/ — same snake_case as geometry_game package)
+geometry_security/vault/
+__pycache__/
+*.pyc
 
 # Local
 .local/
