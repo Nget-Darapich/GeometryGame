@@ -1,0 +1,23 @@
+{
+    "$schema": "../schemas/level.json",
+    "id": 14,
+    "kind": "cylinder_surface",
+    "present": {
+        "id": 14,
+        "name": {
+            "en": "Tin of cookies",
+            "kh": "កំប៉ុងនំខូគី"
+        }
+    },
+    "prompt": {
+        "en": "Find the sizes of this tin of cookies from its volume, then its total surface area.",
+        "kh": "រកទំហំពីមាឌ រួចរកផ្ទៃសរុបនៃប្រអប់នេះ"
+    },
+    "metric": "cm³",
+    "target": 150.72,
+    "giftbox": {
+        "radius": 4,
+        "height": 3
+    },
+    "status": "uncleared"
+}

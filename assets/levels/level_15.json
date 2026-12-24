@@ -1,0 +1,23 @@
+{
+    "$schema": "../schemas/level.json",
+    "id": 15,
+    "kind": "cylinder_surface",
+    "present": {
+        "id": 15,
+        "name": {
+            "en": "Toy drum",
+            "kh": "ស្គរលេង"
+        }
+    },
+    "prompt": {
+        "en": "Find the sizes of this toy drum from its volume, then its total surface area.",
+        "kh": "រកទំហំពីមាឌ រួចរកផ្ទៃសរុបនៃប្រអប់នេះ"
+    },
+    "metric": "cm³",
+    "target": 471,
+    "giftbox": {
+        "radius": 5,
+        "height": 6
+    },
+    "status": "uncleared"
+}

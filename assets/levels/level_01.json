@@ -4,11 +4,14 @@
     "kind": "rect_paper",
     "present": {
         "id": 1,
-        "name": { "en": "Notebook", "kh": "សៀវភៅកត់ត្រា" }
+        "name": {
+            "en": "Pencil case",
+            "kh": "ប្រអប់ដាក់ខ្មៅដៃ"
+        }
     },
     "prompt": {
-        "en": "Find the right width and length to wrap this notebook.",
-        "kh": "រកទទឹងនិងបណ្តោយដើម្បីវេចខ្ចប់សៀវភៅនេះ"
+        "en": "Find the right width and length to wrap this pencil case.",
+        "kh": "រកទទឹងនិងបណ្តោយដើម្បីវេចខ្ចប់ប្រអប់ដាក់ខ្មៅដៃនេះ"
     },
     "metric": "cm²",
     "target": 15,

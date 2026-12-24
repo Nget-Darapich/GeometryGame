@@ -1,0 +1,24 @@
+{
+    "$schema": "../schemas/level.json",
+    "id": 9,
+    "kind": "box_surface",
+    "present": {
+        "id": 9,
+        "name": {
+            "en": "Puzzle cube",
+            "kh": "គូបល្បែងប្រាជ្ញា"
+        }
+    },
+    "prompt": {
+        "en": "Find the sizes of this puzzle cube from its volume, then its total surface area.",
+        "kh": "រកទំហំពីមាឌ រួចរកផ្ទៃសរុបនៃប្រអប់នេះ"
+    },
+    "metric": "cm³",
+    "target": 27,
+    "giftbox": {
+        "length": 3,
+        "width": 3,
+        "height": 3
+    },
+    "status": "uncleared"
+}

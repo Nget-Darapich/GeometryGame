@@ -1,6 +1,6 @@
 # Requirements and user stories: Geometry Game
 
-Plan task T3 · Owner: KEO CHANPONLORK · Updated 2026-11-30 after talking with the teacher, to be approved at the "Proposal approved" milestone (2026-12-02).
+Plan task T3 · Owner: KEO CHANPONLORK · Updated 2026-12-24 (volume in levels 9–15), first version 2026-11-30 after talking with the teacher, to be approved at the "Proposal approved" milestone (2026-12-02).
 
 ## 1. The idea
 
@@ -13,12 +13,12 @@ Examples from the project page (the orange shapes are the paper):
 | Teddy bear | 15 cm² | Rectangle | length 5 cm, width 3 cm | បណ្ដោយ × ទទឹង | 5 × 3 = 15 ✔ |
 | Globe | 19.625 cm² | Circle | radius 2.5 cm | កាំ × កាំ × ៣,១៤ | 2.5 × 2.5 × 3.14 = 19.625 ✔ |
 
-In the harder levels the game does not give the surface: it shows the box with its length, width and **height** (or its radius and height), and the player first finds the surface of the box, then the size of the paper.
+In the harder levels the game shows the **volume** of a gift box. The player first finds the sizes of the box (length, width and **height**, or radius and height), then its **total surface area**: the card paper needed to make it.
 
-| Box | Size | Surface (paper needed) |
-|---|---|---|
-| Rectangular box | 5 × 3 × 4 cm | 2 × (5 × 3 + 5 × 4 + 3 × 4) = 94 cm² |
-| Round box (cylinder) | radius 2.5 cm, height 6 cm | 2 × 3.14 × 2.5 × 2.5 + 2 × 3.14 × 2.5 × 6 = 133.45 cm² |
+| Box | Volume shown | Size | Surface (card paper needed) |
+|---|---|---|---|
+| Rectangular box | 60 cm³ | 5 × 4 × 3 cm | 2 × (5 × 4 + 5 × 3 + 4 × 3) = 94 cm² |
+| Round box (cylinder) | 62.8 cm³ | radius 2 cm, height 5 cm | 2 × 3.14 × 2 × 2 + 2 × 3.14 × 2 × 5 = 87.92 cm² |
 
 ## 2. Users
 
@@ -41,8 +41,8 @@ Priority: **M** must have (needed for the release), **S** should have, **C** cou
 | US-05 | As a player, I want to see the present wrapped and put in its box when my paper is right, so that I know I passed the level. | M |
 | US-06 | As a player, I want to be told when my paper is too small or too big, so that I can try again. | M |
 | US-07 | As a player, I want a hint after two wrong answers, so that I don't get stuck. | S |
-| US-08 | As a student, I want levels where I see a box with its length, width and height, and must find its surface before making the paper, so that I practise the surface of a box. | M |
-| US-09 | As a student, I want levels with a round box (radius and height), so that I practise the surface of a cylinder. | M |
+| US-08 | As a student, I want levels where I see the volume of a box and must find its length, width and height, then its total surface, so that I practise the volume and the surface of a box. | M |
+| US-09 | As a student, I want the same levels with a round box (radius and height), so that I practise the volume and the surface of a cylinder. | M |
 | US-10 | As a player, I want to see the box unfold into its flat paper (its net), so that I understand where the surface formula comes from. | S |
 
 ### Progress
@@ -79,11 +79,14 @@ Priority: **M** must have (needed for the release), **S** should have, **C** cou
 - When the area is smaller: "The paper is too small", and when bigger: "The paper is too big"; the player can try again at once.
 - When the paper is right: the formula with the player's numbers is shown, then the animation of the present being wrapped and put in its box.
 
-**US-08 / US-09 (surface of a box)**
-- The level shows the box with its sizes (length, width, height, or radius and height); the surface is not shown.
+**US-08 / US-09 (volume and surface of a box)**
+- Step 1: the level shows the volume of the box in cm³; its sizes are not shown. The player enters the length, width and height, or the radius and height.
+- Rectangular box: volume = length × width × height. Round box: volume = 3.14 × radius × radius × height.
+- Step 1 is right when the sizes are those of the box, in any order. Another box with the same volume is not a wrong answer: the game says the volume is right and gives a clue.
+- Step 2: the level shows the faces of the box with their sizes. The player enters the total surface area.
 - Rectangular box: surface = 2 × (length × width + length × height + width × height).
 - Round box: surface = 2 × 3.14 × radius × radius + 2 × 3.14 × radius × height.
-- The player can first enter the surface (checked as above), then the size of the paper.
+- Both steps allow a rounding difference of 0.01, as for the paper.
 
 **US-11 / US-13 (levels and progress)**
 - Level 1 is open at the first start; each passed level opens the next one.
@@ -98,8 +101,8 @@ Priority: **M** must have (needed for the release), **S** should have, **C** cou
 |---|---|---|---|---|
 | 1 | 1–4 | present and its surface | rectangular paper: length and width | length × width |
 | 2 | 5–8 | present and its surface | round paper: radius | radius × radius × 3.14 |
-| 3 | 9–12 | rectangular box with length, width and height | its surface, then the paper | 2 × (lw + lh + wh) |
-| 3 | 13–15 | round box with radius and height | its surface, then the paper | 2 × 3.14 × r × r + 2 × 3.14 × r × h |
+| 3 | 9–12 | volume of a rectangular box | its length, width and height, then its surface | l × w × h, then 2 × (lw + lh + wh) |
+| 3 | 13–15 | volume of a round box | its radius and height, then its surface | 3.14 × r × r × h, then 2 × 3.14 × r × r + 2 × 3.14 × r × h |
 
 Each increment is a playable game that pupils can use; the next one adds new levels. The exact presents, sizes and answers are designed in the Design phase (owner: NGET DARAPICH) and checked by a second member.
 

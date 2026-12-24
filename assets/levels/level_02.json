@@ -1,0 +1,20 @@
+{
+    "$schema": "../schemas/level.json",
+    "id": 2,
+    "kind": "rect_paper",
+    "present": {
+        "id": 2,
+        "name": {
+            "en": "Photo frame",
+            "kh": "ស៊ុមរូបថត"
+        }
+    },
+    "prompt": {
+        "en": "Find the right width and length to wrap this photo frame.",
+        "kh": "រកទទឹងនិងបណ្តោយដើម្បីវេចខ្ចប់ស៊ុមរូបថតនេះ"
+    },
+    "metric": "cm²",
+    "target": 24,
+    "wrapper": {},
+    "status": "uncleared"
+}

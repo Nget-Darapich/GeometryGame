@@ -1,0 +1,20 @@
+{
+    "$schema": "../schemas/level.json",
+    "id": 6,
+    "kind": "round_paper",
+    "present": {
+        "id": 6,
+        "name": {
+            "en": "Wall clock",
+            "kh": "នាឡិកាព្យួរជញ្ជាំង"
+        }
+    },
+    "prompt": {
+        "en": "Find the right radius to wrap this wall clock.",
+        "kh": "រកកាំដើម្បីវេចខ្ចប់នាឡិកាព្យួរជញ្ជាំងនេះ"
+    },
+    "metric": "cm²",
+    "target": 28.26,
+    "wrapper": {},
+    "status": "uncleared"
+}

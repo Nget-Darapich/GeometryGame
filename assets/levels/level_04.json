@@ -1,0 +1,20 @@
+{
+    "$schema": "../schemas/level.json",
+    "id": 4,
+    "kind": "rect_paper",
+    "present": {
+        "id": 4,
+        "name": {
+            "en": "Box of chocolates",
+            "kh": "ប្រអប់សូកូឡា"
+        }
+    },
+    "prompt": {
+        "en": "Find the right width and length to wrap this box of chocolates.",
+        "kh": "រកទទឹងនិងបណ្តោយដើម្បីវេចខ្ចប់ប្រអប់សូកូឡានេះ"
+    },
+    "metric": "cm²",
+    "target": 37.5,
+    "wrapper": {},
+    "status": "uncleared"
+}

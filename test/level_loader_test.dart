@@ -11,7 +11,7 @@ void main() {
       final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
       final level = Level.fromJson(decoded);
 
-      expect(level.present.name.en, "Notebook");
+      expect(level.present.name.en, "Pencil case");
     });
   });
 }

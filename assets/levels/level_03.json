@@ -1,0 +1,20 @@
+{
+    "$schema": "../schemas/level.json",
+    "id": 3,
+    "kind": "rect_paper",
+    "present": {
+        "id": 3,
+        "name": {
+            "en": "Story book",
+            "kh": "សៀវភៅរឿង"
+        }
+    },
+    "prompt": {
+        "en": "Find the right width and length to wrap this story book.",
+        "kh": "រកទទឹងនិងបណ្តោយដើម្បីវេចខ្ចប់សៀវភៅរឿងនេះ"
+    },
+    "metric": "cm²",
+    "target": 48,
+    "wrapper": {},
+    "status": "uncleared"
+}

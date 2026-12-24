@@ -21,10 +21,10 @@ enum PaperResult {
 /// One level in play: the player enters the paper, the area is checked against
 /// the surface of the present (docs/REQUIREMENTS.md, US-02 / US-03 / US-06).
 ///
-/// Only levels 1–8 are played so far (paper size from a shown surface):
+/// This session plays the paper levels 1–8 (paper size from a shown surface):
 /// rectangle paper `length × width` and round paper `radius × radius × 3.14`.
-/// The box levels 9–15 need the box sizes, which the level format does not
-/// carry yet.
+/// The box levels 9–15 have two steps (volume, then surface) and are played
+/// by `BoxLevelSession` (`box_level_session.dart`).
 class LevelSession {
   LevelSession({required this.level}) {
     if (level.metric != Metric.cm2) {
@@ -39,8 +39,8 @@ class LevelSession {
       case LevelKind.boxSurface:
       case LevelKind.cylinderSurface:
         throw UnsupportedError(
-          '${level.kind.wire} levels are not played yet: the level format has '
-          'no box sizes to work the surface out from.',
+          '${level.kind.wire} levels are played by BoxLevelSession, not by '
+          'the paper session.',
         );
     }
   }
@@ -114,7 +114,7 @@ class LevelSession {
         return r == null ? null : r * r * schoolPi;
       case LevelKind.boxSurface:
       case LevelKind.cylinderSurface:
-        throw StateError('${level.kind.wire} levels are not played yet.');
+        throw StateError('${level.kind.wire} levels use BoxLevelSession.');
     }
   }
 }

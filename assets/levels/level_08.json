@@ -1,0 +1,20 @@
+{
+    "$schema": "../schemas/level.json",
+    "id": 8,
+    "kind": "round_paper",
+    "present": {
+        "id": 8,
+        "name": {
+            "en": "Mini CD",
+            "kh": "ស៊ីឌីតូច"
+        }
+    },
+    "prompt": {
+        "en": "Find the right radius to wrap this Mini CD.",
+        "kh": "រកកាំដើម្បីវេចខ្ចប់ស៊ីឌីតូចនេះ"
+    },
+    "metric": "cm²",
+    "target": 63.585,
+    "wrapper": {},
+    "status": "uncleared"
+}

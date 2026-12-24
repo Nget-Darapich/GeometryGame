@@ -1,0 +1,24 @@
+{
+    "$schema": "../schemas/level.json",
+    "id": 12,
+    "kind": "box_surface",
+    "present": {
+        "id": 12,
+        "name": {
+            "en": "Pair of shoes",
+            "kh": "ស្បែកជើងមួយគូ"
+        }
+    },
+    "prompt": {
+        "en": "Find the sizes of this pair of shoes from its volume, then its total surface area.",
+        "kh": "រកទំហំពីមាឌ រួចរកផ្ទៃសរុបនៃប្រអប់នេះ"
+    },
+    "metric": "cm³",
+    "target": 150,
+    "giftbox": {
+        "length": 10,
+        "width": 6,
+        "height": 2.5
+    },
+    "status": "uncleared"
+}

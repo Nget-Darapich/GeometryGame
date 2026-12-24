@@ -4,43 +4,109 @@
     "title": "Level",
     "description": "The level data of the game",
     "type": "object",
-    "required": [ "id", "kind", "present", "prompt", "target", "metric" ],
+    "required": [
+        "id",
+        "kind",
+        "present",
+        "prompt",
+        "target",
+        "metric"
+    ],
     "properties": {
-        "id": { "type": "integer", "minimum": 1 },
+        "id": {
+            "type": "integer",
+            "minimum": 1
+        },
         "kind": {
             "type": "string",
-            "description": "rect_paper and round_paper show a surface; box_surface and cylinder_surface show a box",
-            "enum": [ "rect_paper", "round_paper", "box_surface", "cylinder_surface" ]
+            "description": "rect_paper and round_paper show a surface (cm²); box_surface and cylinder_surface show a volume (cm³): the player finds the sizes, then the total surface area",
+            "enum": [
+                "rect_paper",
+                "round_paper",
+                "box_surface",
+                "cylinder_surface"
+            ]
         },
-        "present": {    
+        "present": {
             "type": "object",
-            "required": [ "id", "name" ],
+            "required": [
+                "id",
+                "name"
+            ],
             "properties": {
-                "id": { "type": "integer" },
-                "name": { "$ref": "#/definitions/LocalizedText" }
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "$ref": "#/definitions/LocalizedText"
+                }
             },
             "additionalProperties": false
         },
-        "prompt": { "$ref": "#/definitions/LocalizedText" },
-        "metric": { "type": "string", "enum": [ "cm²", "cm³" ] },
-        "target": { "type": "number", "exclusiveMinimum": 0 },
+        "prompt": {
+            "$ref": "#/definitions/LocalizedText"
+        },
+        "metric": {
+            "type": "string",
+            "enum": [
+                "cm²",
+                "cm³"
+            ]
+        },
+        "target": {
+            "type": "number",
+            "exclusiveMinimum": 0
+        },
         "wrapper": {
             "type": "object",
             "additionalProperties": false
         },
         "giftbox": {
             "type": "object",
+            "description": "Sizes of the box (length, width, height) or the round box (radius, height), in cm",
+            "properties": {
+                "length": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "radius": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                }
+            },
             "additionalProperties": false
         },
-        "status": { "type": "string", "enum": [ "cleared", "inProgress", "uncleared" ]}
+        "status": {
+            "type": "string",
+            "enum": [
+                "cleared",
+                "inProgress",
+                "uncleared"
+            ]
+        }
     },
     "definitions": {
         "LocalizedText": {
             "type": "object",
-            "required": [ "en", "kh" ],
+            "required": [
+                "en",
+                "kh"
+            ],
             "properties": {
-                "en": { "type": "string" },
-                "kh": { "type": "string" }
+                "en": {
+                    "type": "string"
+                },
+                "kh": {
+                    "type": "string"
+                }
             },
             "additionalProperties": false
         }

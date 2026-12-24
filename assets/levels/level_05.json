@@ -1,0 +1,20 @@
+{
+    "$schema": "../schemas/level.json",
+    "id": 5,
+    "kind": "round_paper",
+    "present": {
+        "id": 5,
+        "name": {
+            "en": "Ball",
+            "kh": "បាល់"
+        }
+    },
+    "prompt": {
+        "en": "Find the right radius to wrap this ball.",
+        "kh": "រកកាំដើម្បីវេចខ្ចប់បាល់នេះ"
+    },
+    "metric": "cm²",
+    "target": 12.56,
+    "wrapper": {},
+    "status": "uncleared"
+}

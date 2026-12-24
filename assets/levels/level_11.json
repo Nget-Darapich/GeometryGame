@@ -1,0 +1,24 @@
+{
+    "$schema": "../schemas/level.json",
+    "id": 11,
+    "kind": "box_surface",
+    "present": {
+        "id": 11,
+        "name": {
+            "en": "Teddy bear",
+            "kh": "តុក្កតាខ្លាឃ្មុំ"
+        }
+    },
+    "prompt": {
+        "en": "Find the sizes of this teddy bear from its volume, then its total surface area.",
+        "kh": "រកទំហំពីមាឌ រួចរកផ្ទៃសរុបនៃប្រអប់នេះ"
+    },
+    "metric": "cm³",
+    "target": 60,
+    "giftbox": {
+        "length": 5,
+        "width": 4,
+        "height": 3
+    },
+    "status": "uncleared"
+}

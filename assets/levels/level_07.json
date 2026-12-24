@@ -1,0 +1,20 @@
+{
+    "$schema": "../schemas/level.json",
+    "id": 7,
+    "kind": "round_paper",
+    "present": {
+        "id": 7,
+        "name": {
+            "en": "Globe",
+            "kh": "គំរូភពផែនដី"
+        }
+    },
+    "prompt": {
+        "en": "Find the right radius to wrap this globe.",
+        "kh": "រកកាំដើម្បីវេចខ្ចប់គំរូភពផែនដីនេះ"
+    },
+    "metric": "cm²",
+    "target": 19.625,
+    "wrapper": {},
+    "status": "uncleared"
+}

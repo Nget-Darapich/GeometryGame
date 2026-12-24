@@ -1,0 +1,23 @@
+{
+    "$schema": "../schemas/level.json",
+    "id": 13,
+    "kind": "cylinder_surface",
+    "present": {
+        "id": 13,
+        "name": {
+            "en": "Candle",
+            "kh": "ទៀន"
+        }
+    },
+    "prompt": {
+        "en": "Find the sizes of this candle from its volume, then its total surface area.",
+        "kh": "រកទំហំពីមាឌ រួចរកផ្ទៃសរុបនៃប្រអប់នេះ"
+    },
+    "metric": "cm³",
+    "target": 62.8,
+    "giftbox": {
+        "radius": 2,
+        "height": 5
+    },
+    "status": "uncleared"
+}

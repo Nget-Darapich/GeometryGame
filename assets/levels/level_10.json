@@ -1,0 +1,24 @@
+{
+    "$schema": "../schemas/level.json",
+    "id": 10,
+    "kind": "box_surface",
+    "present": {
+        "id": 10,
+        "name": {
+            "en": "Watch",
+            "kh": "នាឡិកាដៃ"
+        }
+    },
+    "prompt": {
+        "en": "Find the sizes of this watch from its volume, then its total surface area.",
+        "kh": "រកទំហំពីមាឌ រួចរកផ្ទៃសរុបនៃប្រអប់នេះ"
+    },
+    "metric": "cm³",
+    "target": 32,
+    "giftbox": {
+        "length": 4,
+        "width": 4,
+        "height": 2
+    },
+    "status": "uncleared"
+}
