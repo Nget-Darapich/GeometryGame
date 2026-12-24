@@ -1,6 +1,6 @@
 # Geometry Game Test Plan
 
-Code-Corp · IT Project Management (I5, 2026–2027 Semester 1) · Version 0.2, 8 Dec 2026 · Test lead: KUOCH CHYHANG
+Code-Corp · IT Project Management (I5, 2026–2027 Semester 1) · 23 Dec 2026 · Test lead: KUOCH CHYHANG
 
 ## About this plan
 
@@ -11,11 +11,9 @@ This plan sets out how Code-Corp will test the Geometry Game from increment 1 (1
 | Project | Geometry Game: a Flutter mobile game where pupils enter dimensions or radiuses so a box fits a birthday present |
 | Team | Code-Corp: KEO CHANPONLORK (project manager), ANG PANHA, CHHEANG HOKLENG, KUOCH CHYHANG, NGET DARAPICH |
 | Test lead | KUOCH CHYHANG |
-| Version | 0.2, draft for the design review on 9 Dec 2026 |
-| Based on | The project plan in the repository (PLAN.md and docs/GeometryGame-plan.xml) and the requirements and user stories in the repository |
 | Code | [github.com/Nget-Darapich/GeometryGame](https://github.com/Nget-Darapich/GeometryGame) |
 
-The area test cases use the examples from the requirements. The box test cases use the two boxes from the requirements. Each level's real answer is checked automatically once the level design (15 presents with sizes and checked answers) is finished.
+The test cases use the levels in `docs/LEVEL_DESIGN.md`. Status on 23 Dec: the paper check for levels 1–8 and its unit tests are done and run on every pull request. The level screen, the files for levels 2–8 and the box levels 9–15 are not in the repository yet.
 
 ## Scope
 
@@ -53,8 +51,8 @@ We use six kinds of testing, from small automatic checks of the maths up to pupi
 
 Two automatic checks protect every level:
 
-- For each of the 15 level files, the level's checked answer must pass, and the same answer made 1 cm smaller or 1 cm bigger must fail.
-- `flutter test` runs on GitHub in the same workflow as the automatic APK build, so a push that breaks a test fails the build.
+- For each level file, the designed answer from `docs/LEVEL_DESIGN.md` must pass, and one side 1 cm off (or a radius 0.1 cm off) must fail (`test/level_answers_test.dart`: levels 1–8 now, 9–15 when the box levels are played).
+- `flutter test` runs on GitHub for every pull request and every push to `main` (`.github/workflows/flutter-test.yml`). A failing test shows a red cross on the pull request.
 
 ## Test environment
 
@@ -68,20 +66,20 @@ Most testing runs on the Android emulator. Two real phones cover what the emulat
 
 - **Why real phones:** the requirements ask that a level opens in under 2 seconds on a mid-range Android phone, and the deployment plan asks to test the iPhone install on a real iPhone.
 - **Flutter:** every member uses the same Flutter version, written in the README.
-- **Test data:** the 15 level files in the repository. Until they are final, the test cases use the examples from the requirements.
+- **Test data:** the level files in `assets/levels/`, listed as Flutter assets in `pubspec.yaml`. Only level 1 exists so far; the tests for the other levels are skipped until their files are added.
 - **Language:** manual runs alternate, Khmer at one APK delivery and English at the next. The release check uses both.
 
 ## Test cases: area levels (1–8)
 
 Every answer gives one of three results: right, "too small" or "too big". The rules come from the requirements (US-02, US-03, US-06): the paper is right when its area equals the present's surface, within 0.01 cm².
 
-Only the area counts, so any length and width with the right area pass. The examples are the teddy bear (15 cm²) and the globe (19.625 cm²) from the requirements. These cases are automated in `test/area_check_test.dart`.
+Only the area counts, so any length and width with the right area pass. The examples are level 1 (notebook, 15 cm²) and level 7 (globe, 19.625 cm²) from the level design. These cases are automated in `test/level_session_test.dart` and `test/level_answers_test.dart`.
 
 The circle area uses 3.14, as the requirements and the project plan say: radius × radius × 3.14. If the code used the exact value of π, it would show 78.54 instead of 78.5 and could reject a pupil's correct answer.
 
 | ID | What we check | Input | Expected result |
 | --- | --- | --- | --- |
-| A-01 | Right rectangle, teddy bear 15 cm² | 5 × 3 | Right: shows 5 × 3 = 15 cm², then the present is wrapped |
+| A-01 | Right rectangle, level 1 notebook 15 cm² | 5 × 3 | Right: shows 5 × 3 = 15 cm², then the present is wrapped |
 | A-02 | Paper too small | 4 × 3 | "Too small" (12 cm²) |
 | A-03 | Paper too big | 6 × 3 | "Too big" (18 cm²) |
 | A-04 | Paper turned round | 3 × 5 | Right |
@@ -97,20 +95,20 @@ The circle area uses 3.14, as the requirements and the project plan say: radius 
 
 Levels 9–15 follow the requirements (US-08, US-09). The level shows a box with its sizes but not its surface; the pupil finds the surface, then the size of the paper. Both answers are checked like levels 1–8, within 0.01 cm².
 
-The examples are the two boxes in the requirements: a rectangular box of 5 × 3 × 4 cm (94 cm²) and a round box of radius 2.5 cm and height 6 cm (133.45 cm²). Levels 13–15 are built only if time allows (project plan). The older plan on gicitc.com still calls these "volume" levels (decision D10).
+The examples come from the level design: level 9 is a cube 3 × 3 × 3 cm (surface 54 cm²) and level 13 is a cylinder radius 1 cm, height 4 cm (surface 31.4 cm²). Levels 13–15 are built only if time allows (project plan). The older plan on gicitc.com still calls these "volume" levels (decision D10).
 
 | ID | What we check | Input | Expected result |
 | --- | --- | --- | --- |
-| S-01 | Right surface, rectangular box 5 × 3 × 4 cm | Surface 94 | Right; the paper step opens |
-| S-02 | Only one face | 15 (5 × 3) | "Too small" |
-| S-03 | The × 2 forgotten | 47 | "Too small" |
-| S-04 | Volume typed instead of surface | 60 (5 × 3 × 4) | "Too small" |
-| S-05 | Right paper for the box | Paper 10 × 9.4 (94 cm²) | Right: the present is wrapped and put in its box |
-| S-06 | Paper too small for the box | Paper 10 × 9 (90 cm²) | "Too small" |
-| S-07 | Right surface, round box r = 2.5 cm, h = 6 cm | Surface 133.45 | Right; the paper step opens |
-| S-08 | Only the side of the round box | 94.2 | "Too small" |
-| S-09 | Only the two circles | 39.25 | "Too small" |
-| S-10 | Surface rounded to one decimal | 133.4 | "Too small": 0.05 cm² off is more than the 0.01 cm² allowed (decision D1) |
+| S-01 | Right surface, level 9 cube 3 × 3 × 3 cm | Surface 54 | Right; the paper step opens |
+| S-02 | Only one face | 9 (3 × 3) | "Too small" |
+| S-03 | The × 2 forgotten | 27 (3 × 3 + 3 × 3 + 3 × 3) | "Too small" |
+| S-04 | Volume typed instead of surface | 27 (3 × 3 × 3) | "Too small" |
+| S-05 | Right paper for the box | Paper 9 × 6 (54 cm²) | Right: the present is wrapped and put in its box |
+| S-06 | Paper too small for the box | Paper 9 × 5 (45 cm²) | "Too small" |
+| S-07 | Right surface, level 13 candle r = 1 cm, h = 4 cm | Surface 31.4 | Right; the paper step opens |
+| S-08 | Only the side of the round box | 25.12 (2 × 3.14 × 1 × 4) | "Too small" |
+| S-09 | Only the two circles | 6.28 (2 × 3.14 × 1 × 1) | "Too small" |
+| S-10 | Surface rounded to one decimal (rule test) | For any cylinder whose surface has more than 1 decimal (e.g. requirements example r = 2.5, h = 6: enter 133.4 instead of 133.45) | "Too small": 0.05 cm² off is more than the 0.01 cm² allowed (decision D1) |
 | S-11 | Box sizes shown, surface hidden | Open level 9 | Length, width and height are shown; the surface is not (US-08) |
 | S-12 | Box unfolds into its net | A right answer on level 9 | The box unfolds into its flat paper (US-10, should have) |
 
@@ -239,7 +237,7 @@ Testing runs in every increment: automatic tests while features are built, a man
 | --- | --- | --- |
 | 3–7 Dec 2026 | Write the test plan | KUOCH CHYHANG |
 | 9 Dec | Design review: decisions D1–D10 | Whole team |
-| 11–16 Dec | Unit tests for the paper check | KUOCH CHYHANG |
+| 11–23 Dec | Unit tests for the paper check: done 23 Dec (pull requests #3 and #4) | ANG PANHA, KUOCH CHYHANG |
 | 23 Dec | APK 0.1 delivered: manual run, levels 1–4 | Whole team |
 | 24–25 Dec | Pupils try APK 0.1 | KUOCH CHYHANG |
 | 28–31 Dec | Integration tests | KUOCH CHYHANG |
@@ -259,7 +257,7 @@ Each APK delivery includes a full manual run of that increment's test cases on t
 | ANG PANHA | Runs the acceptance tests with KUOCH CHYHANG and leads bug fixes (19–21 Jan); fixes bugs in the level engine, surface check and level map |
 | KEO CHANPONLORK | Project manager: approves this plan at the design review; fixes bugs in the level screen, wrapping animation and box view |
 | NGET DARAPICH | Delivers the 15 level files with checked answers; fixes level data bugs |
-| CHHEANG HOKLENG | Adds `flutter test` to the GitHub build; tests the download website and installs; fixes language, hint and tutorial bugs |
+| CHHEANG HOKLENG | Runs `flutter test` and the APK and IPA builds on GitHub; tests the download website and installs; fixes language, hint and tutorial bugs |
 ## Reporting bugs
 
 Every bug goes into GitHub Issues on the project repository, with the label `bug` and one severity label. It is assigned to the owner of that feature in the project plan, and the tester who found it checks the fix before closing it.
@@ -286,6 +284,7 @@ The biggest testing risk is that the fit rules and level sizes are not final yet
 | Risk | Effect on testing | What we do |
 | --- | --- | --- |
 | Level sizes and fit rules not final | Test cases use example values | Settle decisions D4 and D5 on 9 Dec; update the cases when the level files are done |
+| APK 0.1 is not playable on 23 Dec: no level screen yet, levels 2–4 missing | The manual run of levels 1–4 and the pupils' feedback on 24–25 Dec cannot happen | Run them as soon as the level screen and levels 2–4 are merged; agree the new date with the PM |
 | A level file has a wrong answer (maths error) | Pupils cannot pass, or pass with a wrong answer | A second member checks each answer by hand; the automatic check runs every level's answer |
 | An IPA downloaded from a website usually cannot be installed on an ordinary iPhone without Apple signing (a developer account, TestFlight or registered devices) | R-02 may fail, and iPhone pupils may not get the game | Decide before increment 3 whether there is an iPhone app (decision D9) and test it on the test iPhone; test Android first |
 | The wrapping animation takes too long and is replaced by pre-drawn images, the project plan's fallback | G-01 and G-02 no longer match the game | Rewrite those cases to check the images and the animation |
@@ -309,6 +308,6 @@ These questions set the expected results in the test cases. The requirements alr
 - [ ] D6. Comma decimals and Khmer numerals? Requirements: both are accepted (I-05, I-06).
 - [ ] D7. Does the game need the internet? Requirements: no, the whole game works offline (R-05).
 - [ ] D8. Which grade are the pupils in, and which teacher or school helps? Pupils are needed from 24 Dec, for the feedback on APK 0.1.
-- [ ] D9. Is there an iPhone app? The project plan only publishes APK 1.0, and the iPhone app is a should-have (US-19).
+- [ ] D9. Is there an iPhone app? The project plan only publishes APK 1.0, but GitHub now also builds an IPA (`.github/workflows/flutter-ipa.yml`). Decide how pupils install it (US-19, should have).
 - [ ] D10. Levels 9–15 are about the surface of a box (requirements and PLAN.md in the repository), not its volume. The plan on gicitc.com is older (sprints, volume levels, release on 8 Feb) and should be updated to match.
 - [ ] D11. Presents are shown in 3D in every level; levels 1–8 measure flat (2D) paper, and levels 9–15 a 3D box. Neither the requirements nor the plan says this yet: write it in requirements.md, section 5 (G-09).
